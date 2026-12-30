@@ -10,10 +10,10 @@ export const Header = () => {
         <Link href="/">Home</Link>
       </li>
       <li>
-        <Link href="/auth/signup">signup</Link>
+        <Link href="/auth/signup">Signup</Link>
       </li>
       <li>
-        <Link href="/auth/signin">signin</Link>
+        <Link href="/auth/signin">Signin</Link>
       </li>
     </>
   );

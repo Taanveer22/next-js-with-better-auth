@@ -3,6 +3,7 @@
 import { authClient } from '@/lib/auth-client';
 import { Check } from '@gravity-ui/icons';
 import { Button, Description, FieldError, Form, Input, Label, TextField } from '@heroui/react';
+import { toast } from 'sonner';
 
 export default function SignupPage() {
   const onSubmit = async (e) => {
@@ -16,14 +17,17 @@ export default function SignupPage() {
       name: userData.name,
       email: userData.email,
       password: userData.password,
+      callbackURL: '/',
     });
-
-    if (data) {
-      console.log('res data', data);
-    }
 
     if (error) {
       console.log('res error', error);
+      toast('user data not submitted');
+    }
+
+    if (data) {
+      console.log('res data', data);
+      toast('user data submitted');
     }
   };
 

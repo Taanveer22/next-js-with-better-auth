@@ -1,4 +1,5 @@
 import { Header } from '@/components/header';
+import { Toaster } from 'sonner';
 import './globals.css';
 
 export const metadata = {
@@ -10,8 +11,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="antialiased">
       <body className="">
-        <Header></Header>
+        <header>
+          <Header></Header>
+        </header>
         <main>{children}</main>
+        <Toaster></Toaster>
       </body>
     </html>
   );
