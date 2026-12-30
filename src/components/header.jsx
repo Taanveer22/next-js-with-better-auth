@@ -1,9 +1,27 @@
 'use client';
+import { signOut, useSession } from '@/lib/auth-client';
 import { Link } from '@heroui/react';
 import { useState } from 'react';
+import { toast } from 'sonner';
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const { data: sessionData, isPending, error } = useSession();
+  console.log(sessionData, isPending, error);
+  console.log(sessionData?.session);
+  console.log(sessionData?.user);
+
+  const user = sessionData?.user;
+
+  if (isPending) {
+    return <div>Loading...</div>;
+  }
+
+  if (error) {
+    return toast('user session error', error);
+  }
+
   const links = (
     <>
       <li>
@@ -12,9 +30,15 @@ export const Header = () => {
       <li>
         <Link href="/auth/signup">Signup</Link>
       </li>
-      <li>
-        <Link href="/auth/signin">Signin</Link>
-      </li>
+      {user ? (
+        <li>
+          <button onClick={() => signOut()}>Signout</button>
+        </li>
+      ) : (
+        <li>
+          <Link href="/auth/signin">Signin</Link>
+        </li>
+      )}
     </>
   );
 
@@ -46,7 +70,10 @@ export const Header = () => {
               )}
             </svg>
           </button>
-          <div>Better Auth</div>
+          <div className="flex gap-3 text-xl">
+            <h1>Better Auth</h1>
+            <p>{user && user.name}</p>
+          </div>
         </div>
         <ul className="hidden items-center gap-4 md:flex">{links}</ul>
       </header>

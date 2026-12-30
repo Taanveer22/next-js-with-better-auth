@@ -1,10 +1,13 @@
 'use client';
 
 import { authClient } from '@/lib/auth-client';
-import { Check } from '@gravity-ui/icons';
-import { Button, Description, FieldError, Form, Input, Label, TextField } from '@heroui/react';
+import { Check, Eye, EyeSlash } from '@gravity-ui/icons';
+import { Button, FieldError, Form, Input, InputGroup, Label, TextField } from '@heroui/react';
+import { useState } from 'react';
 
 export default function SigninPage() {
+  const [isVisible, setIsVisible] = useState(false);
+
   const onSubmit = async (e) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -43,7 +46,7 @@ export default function SigninPage() {
         </TextField>
 
         {/* ========= password ============= */}
-        <TextField
+        {/* <TextField
           isRequired
           minLength={8}
           name="password"
@@ -66,6 +69,48 @@ export default function SigninPage() {
           <Input placeholder="Enter your password" />
           <Description>Must be at least 8 characters with 1 uppercase and 1 number</Description>
           <FieldError />
+        </TextField> */}
+
+        <TextField
+          isRequired
+          minLength={8}
+          name="password"
+          type="password"
+          className="w-full"
+          validate={(value) => {
+            if (value.length < 8) {
+              return 'Password must be at least 8 characters';
+            }
+            if (!/[A-Z]/.test(value)) {
+              return 'Password must contain at least one uppercase letter';
+            }
+            if (!/[0-9]/.test(value)) {
+              return 'Password must contain at least one number';
+            }
+
+            return null;
+          }}
+        >
+          <Label>Password</Label>
+          <InputGroup>
+            <InputGroup.Input
+              className="w-full"
+              type={isVisible ? 'text' : 'password'}
+              name="password"
+              placeholder="Enter your password"
+            />
+            <InputGroup.Suffix className="pe-0">
+              <Button
+                isIconOnly
+                aria-label={isVisible ? 'Hide password' : 'Show password'}
+                size="sm"
+                variant="ghost"
+                onPress={() => setIsVisible(!isVisible)}
+              >
+                {isVisible ? <Eye className="size-4" /> : <EyeSlash className="size-4" />}
+              </Button>
+            </InputGroup.Suffix>
+          </InputGroup>
         </TextField>
 
         <div className="flex gap-2">
